@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#221d30">
+  <title>PC Runner</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="mast">
+      <h1><span class="emblem" aria-hidden="true"><i></i><i></i><i></i><i></i></span>PC Runner</h1>
+      <span class="mode">Perfect clear practice</span>
+    </header>
+    <div class="console">
+      <section class="play" aria-label="Playfield">
+        <div class="well"><canvas id="board" role="img" aria-label="Perfect clear board"></canvas></div>
+        <aside class="pieces" aria-label="Piece preview">
+          <div><h2>Hold</h2><div id="hold" class="hold preview"></div></div>
+          <div><h2>Next</h2><ol id="queue"></ol></div>
+        </aside>
+      </section>
+      <section class="desk" aria-label="Autoplay controls">
+        <div class="score">
+          <h2>Perfect clears</h2>
+          <div class="tally"><strong id="pcs">0</strong><span>/ 100</span></div>
+          <progress id="progress" max="100" value="0" aria-label="Perfect clears toward 100"></progress>
+        </div>
+        <div class="run">
+          <p class="status" role="status"><i id="lamp"></i><span id="status">Loading game…</span></p>
+          <dl><div><dt>Pieces placed</dt><dd id="placed">0</dd></div>
+              <div><dt>Speed <small>(PPS)</small></dt><dd id="rate">—</dd></div></dl>
+          <button type="button" id="toggle" class="primary" disabled>Start autoplay</button>
+          <div class="setting"><span>Toggle key</span><button type="button" id="bind" class="key" title="Change autoplay shortcut" aria-label="Change autoplay shortcut">F8</button></div>
+          <p id="bind-note" class="bind-note" role="status" hidden>Press a shortcut. Esc cancels.</p>
+        </div>
+        <footer><span>Deal <b id="seed">100</b></span><button type="button" id="reset" class="reset" disabled>New deal</button></footer>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./ui.mjs"></script>
+</body>
+</html>
